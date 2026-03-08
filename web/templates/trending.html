@@ -8,6 +8,72 @@
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>" />
   <style>
+    /* ===== CSS 变量（深色主题默认） ===== */
+    :root {
+      --bg: linear-gradient(135deg, #0f0f0f 0%, #3d2817 50%, #0f0f0f 100%);
+      --text: #d1d5db;
+      --text-sub: #9ca3af;
+      --text-muted: #6b7280;
+      --accent: #fbbf24;
+      --accent2: #f59e0b;
+      --title-gradient: linear-gradient(135deg, #fbbf24, #f59e0b, #d97706);
+      --card-bg: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.03) 100%);
+      --card-bg-hover: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.05) 100%);
+      --card-border: rgba(251, 191, 36, 0.15);
+      --card-border-hover: rgba(251, 191, 36, 0.3);
+      --card-shadow: rgba(0, 0, 0, 0.2);
+      --card-shadow-hover: rgba(251, 191, 36, 0.15);
+      --deco1: rgba(217, 119, 6, 0.08);
+      --deco2: rgba(251, 191, 36, 0.05);
+      --scrollbar-track: rgba(255, 255, 255, 0.03);
+      --scrollbar-thumb: rgba(251, 191, 36, 0.3);
+      --scrollbar-thumb-hover: rgba(251, 191, 36, 0.5);
+      --border: rgba(251, 191, 36, 0.1);
+      --item-hover: rgba(251, 191, 36, 0.05);
+      --picker-bg: rgba(251, 191, 36, 0.1);
+      --picker-border: rgba(251, 191, 36, 0.2);
+      --picker-hover-bg: rgba(251, 191, 36, 0.15);
+      --picker-hover-border: rgba(251, 191, 36, 0.3);
+      --ctrl-bg: rgba(251, 191, 36, 0.1);
+      --ctrl-border: rgba(251, 191, 36, 0.3);
+      --ctrl-bg-hover: rgba(251, 191, 36, 0.2);
+      --ctrl-border-hover: rgba(251, 191, 36, 0.4);
+      --cal-filter: invert(0.7) sepia(1) saturate(5) hue-rotate(10deg);
+    }
+
+    /* ===== 浅色主题 ===== */
+    [data-theme="light"] {
+      --bg: linear-gradient(135deg, #e8f4f8 0%, #b8dff0 50%, #e8f4f8 100%);
+      --text: #1e3a4a;
+      --text-sub: #3d6070;
+      --text-muted: #7a9baa;
+      --accent: #0e6b8a;
+      --accent2: #1a8ab0;
+      --title-gradient: linear-gradient(135deg, #0a5472, #0e7ea0, #1aa3ce);
+      --card-bg: linear-gradient(135deg, rgba(224,242,250,0.88) 0%, rgba(210,235,247,0.72) 100%);
+      --card-bg-hover: linear-gradient(135deg, rgba(232,246,252,0.95) 0%, rgba(220,240,250,0.88) 100%);
+      --card-border: rgba(14, 107, 138, 0.2);
+      --card-border-hover: rgba(14, 107, 138, 0.35);
+      --card-shadow: rgba(0, 0, 0, 0.07);
+      --card-shadow-hover: rgba(14, 107, 138, 0.15);
+      --deco1: rgba(26, 138, 176, 0.12);
+      --deco2: rgba(14, 107, 138, 0.08);
+      --scrollbar-track: rgba(0, 0, 0, 0.05);
+      --scrollbar-thumb: rgba(14, 107, 138, 0.25);
+      --scrollbar-thumb-hover: rgba(14, 107, 138, 0.45);
+      --border: rgba(14, 107, 138, 0.12);
+      --item-hover: rgba(14, 107, 138, 0.06);
+      --picker-bg: rgba(14, 107, 138, 0.08);
+      --picker-border: rgba(14, 107, 138, 0.2);
+      --picker-hover-bg: rgba(14, 107, 138, 0.13);
+      --picker-hover-border: rgba(14, 107, 138, 0.3);
+      --ctrl-bg: rgba(14, 107, 138, 0.08);
+      --ctrl-border: rgba(14, 107, 138, 0.25);
+      --ctrl-bg-hover: rgba(14, 107, 138, 0.15);
+      --ctrl-border-hover: rgba(14, 107, 138, 0.35);
+      --cal-filter: invert(0.3) sepia(1) saturate(3) hue-rotate(160deg);
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -22,14 +88,12 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
         Oxygen, Ubuntu, Cantarell, sans-serif;
-      background: linear-gradient(135deg,
-          #0f0f0f 0%,
-          #3d2817 50%,
-          #0f0f0f 100%);
-      color: #d1d5db;
+      background: var(--bg);
+      color: var(--text);
       position: relative;
       overflow-x: hidden;
       min-height: 100vh;
+      transition: background 0.3s ease, color 0.3s ease;
     }
 
     /* 装饰性背景 */
@@ -40,7 +104,7 @@
       left: 40px;
       width: 288px;
       height: 288px;
-      background: rgba(217, 119, 6, 0.08);
+      background: var(--deco1);
       border-radius: 50%;
       filter: blur(60px);
       pointer-events: none;
@@ -54,7 +118,7 @@
       right: 40px;
       width: 384px;
       height: 384px;
-      background: rgba(251, 191, 36, 0.05);
+      background: var(--deco2);
       border-radius: 50%;
       filter: blur(60px);
       pointer-events: none;
@@ -89,36 +153,71 @@
     .header-title h1 {
       font-size: 2rem;
       font-weight: bold;
-      background: linear-gradient(135deg, #fbbf24, #f59e0b, #d97706);
+      background: var(--title-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      text-shadow: 0 0 30px rgba(251, 191, 36, 0.3);
     }
 
     .header-title p {
-      color: #9ca3af;
+      color: var(--text-sub);
       font-size: 0.875rem;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 主题切换按钮 */
+    .theme-toggle {
+      background: var(--picker-bg);
+      border: 1px solid var(--picker-border);
+      border-radius: 8px;
+      color: var(--accent);
+      cursor: pointer;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle:hover {
+      background: var(--picker-hover-bg);
+      border-color: var(--picker-hover-border);
+    }
+
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .date-picker {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(251, 191, 36, 0.1);
+      background: var(--picker-bg);
       padding: 8px 16px;
       border-radius: 8px;
-      border: 1px solid rgba(251, 191, 36, 0.2);
+      border: 1px solid var(--picker-border);
       transition: all 0.3s ease;
     }
 
     .date-picker:hover {
-      background: rgba(251, 191, 36, 0.15);
-      border-color: rgba(251, 191, 36, 0.3);
+      background: var(--picker-hover-bg);
+      border-color: var(--picker-hover-border);
     }
 
     .date-picker label {
-      color: #fbbf24;
+      color: var(--accent);
       font-size: 0.875rem;
       font-weight: 500;
     }
@@ -126,7 +225,7 @@
     .date-picker input[type="date"] {
       background: transparent;
       border: none;
-      color: #fbbf24;
+      color: var(--accent);
       font-size: 0.875rem;
       font-weight: 500;
       cursor: pointer;
@@ -134,7 +233,7 @@
     }
 
     .date-picker input[type="date"]::-webkit-calendar-picker-indicator {
-      filter: invert(0.7) sepia(1) saturate(5) hue-rotate(10deg);
+      filter: var(--cal-filter);
       cursor: pointer;
     }
 
@@ -161,7 +260,7 @@
       gap: 24px;
       margin-bottom: 24px;
       padding: 12px 0;
-      border-bottom: 1px solid rgba(251, 191, 36, 0.1);
+      border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
       flex-shrink: 0;
     }
@@ -169,13 +268,14 @@
     .page-date {
       font-size: 1rem;
       font-weight: 500;
-      color: rgba(251, 191, 36, 0.7);
+      color: var(--accent);
+      opacity: 0.7;
     }
 
     .summary-btn {
       background: none;
       border: none;
-      color: #fbbf24;
+      color: var(--accent);
       font-size: 1rem;
       cursor: pointer;
       padding: 0;
@@ -190,7 +290,6 @@
 
     .summary-btn:hover {
       opacity: 1;
-      color: #fbbf24;
     }
 
     .summary-btn:active {
@@ -224,14 +323,12 @@
     .summary-view {
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      background: linear-gradient(135deg,
-          rgba(255, 255, 255, 0.06) 0%,
-          rgba(255, 255, 255, 0.03) 100%);
-      border: 1px solid rgba(251, 191, 36, 0.15);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
       border-radius: 12px;
       padding: 24px;
       position: relative;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 4px 24px var(--card-shadow);
       max-height: calc(100vh - 245px);
       overflow-y: auto;
     }
@@ -241,23 +338,23 @@
     }
 
     .summary-view::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--scrollbar-track);
       border-radius: 3px;
     }
 
     .summary-view::-webkit-scrollbar-thumb {
-      background: rgba(251, 191, 36, 0.3);
+      background: var(--scrollbar-thumb);
       border-radius: 3px;
       transition: background 0.3s ease;
     }
 
     .summary-view::-webkit-scrollbar-thumb:hover {
-      background: rgba(251, 191, 36, 0.5);
+      background: var(--scrollbar-thumb-hover);
     }
 
     .summary-view {
       scrollbar-width: thin;
-      scrollbar-color: rgba(251, 191, 36, 0.3) rgba(255, 255, 255, 0.03);
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
     }
 
     .summary-header {
@@ -266,7 +363,7 @@
       align-items: center;
       margin-bottom: 16px;
       padding-bottom: 12px;
-      border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+      border-bottom: 1px solid var(--border);
       gap: 16px;
     }
 
@@ -280,7 +377,7 @@
     .summary-title {
       font-size: 1.25rem;
       font-weight: 600;
-      color: #fbbf24;
+      color: var(--accent);
     }
 
     .summary-controls {
@@ -291,10 +388,10 @@
 
     .summary-control-btn {
       padding: 4px 10px;
-      background: rgba(251, 191, 36, 0.1);
-      border: 1px solid rgba(251, 191, 36, 0.3);
+      background: var(--ctrl-bg);
+      border: 1px solid var(--ctrl-border);
       border-radius: 4px;
-      color: #fbbf24;
+      color: var(--accent);
       font-size: 0.8125rem;
       cursor: pointer;
       line-height: 1.4;
@@ -302,19 +399,19 @@
     }
 
     .summary-control-btn:hover {
-      background: rgba(251, 191, 36, 0.2);
-      border-color: rgba(251, 191, 36, 0.4);
+      background: var(--ctrl-bg-hover);
+      border-color: var(--ctrl-border-hover);
     }
 
     .summary-text {
       line-height: 1.8;
-      color: #d1d5db;
+      color: var(--text);
     }
 
     .summary-item {
       margin-bottom: 24px;
       padding-bottom: 24px;
-      border-bottom: 1px solid rgba(251, 191, 36, 0.1);
+      border-bottom: 1px solid var(--border);
     }
 
     .summary-item:last-child {
@@ -329,13 +426,11 @@
     }
 
     .summary-item-rank {
-      color: #fbbf24;
       font-weight: bold;
       font-size: 1rem;
       min-width: 24px;
       flex-shrink: 0;
-      text-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
-      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      background: var(--title-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -343,30 +438,30 @@
 
     .summary-item-title-text {
       flex: 1;
-      color: #d1d5db;
+      color: var(--text);
       font-size: 1rem;
       font-weight: 500;
       line-height: 1.5;
     }
 
     .summary-item-title-text a {
-      color: #d1d5db;
+      color: var(--text);
       text-decoration: none;
       transition: color 0.2s;
     }
 
     .summary-item-title-text a:hover {
-      color: #fbbf24;
+      color: var(--accent);
     }
 
     .summary-item-source {
-      color: #9ca3af;
+      color: var(--text-sub);
       font-size: 0.875rem;
       margin-left: 4px;
     }
 
     .summary-item-content {
-      color: #d1d5db;
+      color: var(--text);
       font-size: 0.9375rem;
       line-height: 1.8;
       margin-top: 8px;
@@ -390,13 +485,13 @@
 
     .stat-label {
       font-size: 0.75rem;
-      color: #9ca3af;
+      color: var(--text-sub);
     }
 
     .stat-value {
       font-size: 0.875rem;
       font-weight: 400;
-      color: #fbbf24;
+      color: var(--accent);
     }
 
     /* Sources Grid */
@@ -424,16 +519,14 @@
     /* Source Card */
     .source-card {
       backdrop-filter: blur(20px);
-      background: linear-gradient(135deg,
-          rgba(255, 255, 255, 0.06) 0%,
-          rgba(255, 255, 255, 0.03) 100%);
-      border: 1px solid rgba(251, 191, 36, 0.15);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
       border-radius: 12px;
       padding: 20px;
       transition: all 0.3s ease;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 4px 24px var(--card-shadow);
       position: relative;
       overflow: hidden;
       max-height: 510px;
@@ -456,12 +549,10 @@
     }
 
     .source-card:hover {
-      border-color: rgba(251, 191, 36, 0.3);
-      background: linear-gradient(135deg,
-          rgba(255, 255, 255, 0.08) 0%,
-          rgba(255, 255, 255, 0.05) 100%);
+      border-color: var(--card-border-hover);
+      background: var(--card-bg-hover);
       transform: translateY(-4px);
-      box-shadow: 0 8px 32px rgba(251, 191, 36, 0.15);
+      box-shadow: 0 8px 32px var(--card-shadow-hover);
     }
 
     .source-card:hover::before {
@@ -504,7 +595,7 @@
       align-items: center;
       margin-bottom: 16px;
       padding-bottom: 12px;
-      border-bottom: 1px solid rgba(251, 191, 36, 0.1);
+      border-bottom: 1px solid var(--border);
       position: relative;
       flex-shrink: 0;
     }
@@ -534,7 +625,7 @@
     .source-name {
       font-size: 1.125rem;
       font-weight: 600;
-      background: linear-gradient(135deg, var(--card-color), #fbbf24);
+      background: linear-gradient(135deg, var(--card-color), var(--accent2));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -555,7 +646,7 @@
     .refresh-icon svg {
       width: 100%;
       height: 100%;
-      stroke: #9ca3af;
+      stroke: var(--text-sub);
       stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
@@ -566,7 +657,7 @@
       opacity: 0.8;
     }
 
-    /* Items List - 添加滚动 */
+    /* Items List */
     .items-list {
       display: flex;
       flex-direction: column;
@@ -578,30 +669,28 @@
       min-height: 0;
     }
 
-    /* 自定义滚动条样式 */
     .items-list::-webkit-scrollbar {
       width: 6px;
     }
 
     .items-list::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--scrollbar-track);
       border-radius: 3px;
     }
 
     .items-list::-webkit-scrollbar-thumb {
-      background: rgba(251, 191, 36, 0.3);
+      background: var(--scrollbar-thumb);
       border-radius: 3px;
       transition: background 0.3s ease;
     }
 
     .items-list::-webkit-scrollbar-thumb:hover {
-      background: rgba(251, 191, 36, 0.5);
+      background: var(--scrollbar-thumb-hover);
     }
 
-    /* Firefox 滚动条样式 */
     .items-list {
       scrollbar-width: thin;
-      scrollbar-color: rgba(251, 191, 36, 0.3) rgba(255, 255, 255, 0.03);
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
     }
 
     .item {
@@ -614,23 +703,22 @@
     }
 
     .item:hover {
-      background: rgba(251, 191, 36, 0.05);
+      background: var(--item-hover);
       transform: translateX(4px);
     }
 
     .rank {
-      color: #fbbf24;
+      color: var(--accent);
       font-weight: bold;
       font-size: 0.8125rem;
       min-width: 18px;
       flex-shrink: 0;
-      text-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
     }
 
     .item:nth-child(1) .rank,
     .item:nth-child(2) .rank,
     .item:nth-child(3) .rank {
-      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      background: var(--title-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -643,7 +731,7 @@
     }
 
     .item-title {
-      color: #d1d5db;
+      color: var(--text);
       font-size: 0.8125rem;
       text-decoration: none;
       transition: all 0.2s ease;
@@ -656,7 +744,7 @@
     }
 
     .item:hover .item-title {
-      color: #fbbf24;
+      color: var(--accent);
     }
 
     /* Footer */
@@ -664,7 +752,7 @@
       position: relative;
       z-index: 1;
       padding: 16px 24px;
-      border-top: 1px solid rgba(251, 191, 36, 0.1);
+      border-top: 1px solid var(--border);
       flex-shrink: 0;
     }
 
@@ -675,7 +763,7 @@
 
     .footer-text {
       text-align: center;
-      color: #6b7280;
+      color: var(--text-muted);
       font-size: 0.75rem;
     }
 
@@ -742,10 +830,30 @@
         <h1>Briefy</h1>
         <p>AI 驱动的每日简报</p>
       </a>
-      <form class="date-picker" action="" method="get">
-        <label for="date-input">选择日期：</label>
-        <input type="date" id="date-input" name="date" />
-      </form>
+      <div class="header-right">
+        <button class="theme-toggle" id="theme-toggle" title="切换主题" aria-label="切换主题">
+          <!-- 深色模式显示太阳（切换到浅色） -->
+          <svg id="icon-sun" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- 浅色模式显示月亮（切换到深色） -->
+          <svg id="icon-moon" viewBox="0 0 24 24" style="display:none">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <form class="date-picker" action="" method="get">
+          <label for="date-input">选择日期：</label>
+          <input type="date" id="date-input" name="date" />
+        </form>
+      </div>
     </div>
   </header>
 
@@ -870,6 +978,38 @@
   <script>
     const data = __DATA_PLACEHOLDER__;
 
+    // ===== 主题切换 =====
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById("theme-toggle");
+    const iconSun = document.getElementById("icon-sun");
+    const iconMoon = document.getElementById("icon-moon");
+
+    function applyTheme(theme) {
+      if (theme === "light") {
+        htmlEl.setAttribute("data-theme", "light");
+        iconSun.style.display = "none";
+        iconMoon.style.display = "block";
+        themeToggleBtn.title = "切换深色主题";
+      } else {
+        htmlEl.removeAttribute("data-theme");
+        iconSun.style.display = "block";
+        iconMoon.style.display = "none";
+        themeToggleBtn.title = "切换浅色主题";
+      }
+    }
+
+    // 读取保存的主题，默认深色
+    const savedTheme = localStorage.getItem("briefy-theme") || "dark";
+    applyTheme(savedTheme);
+
+    themeToggleBtn?.addEventListener("click", () => {
+      const current = htmlEl.getAttribute("data-theme") === "light" ? "light" : "dark";
+      const next = current === "light" ? "dark" : "light";
+      applyTheme(next);
+      localStorage.setItem("briefy-theme", next);
+    });
+
+    // ===== 页面数据渲染 =====
     function sanitizeTitle(title) {
       const div = document.createElement("div");
       div.textContent = title;
