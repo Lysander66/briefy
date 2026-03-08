@@ -1,0 +1,14 @@
+[Unit]
+Description=Briefy - AI daily brief
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/briefy
+EnvironmentFile=/opt/briefy/.env
+ExecStart=/opt/briefy/.venv/bin/python main.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
